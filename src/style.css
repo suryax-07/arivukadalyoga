@@ -85,20 +85,22 @@ p { color: var(--muted); }
 .schedule-language button[aria-pressed='true'] { border-color: var(--green); color: white; background: var(--green); }
 .schedule-pdf-viewer { overflow: hidden; border: 1px solid #e7e0d4; border-radius: 12px; background: var(--cream); }
 .schedule-open-button { display: flex; width: fit-content; margin: 0 auto; }
-.schedule-dialog { width: min(1100px, 94vw); max-width: 94vw; max-height: 92dvh; padding: 0; overflow: hidden; border: 1px solid #e7e0d4; border-radius: 18px; color: var(--ink); background: var(--cream); box-shadow: 0 20px 70px #17251d40; }
+.schedule-dialog { position: fixed; inset: 0; width: auto; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 0; color: var(--ink); background: var(--cream); }
 .schedule-dialog::backdrop { background: rgb(23 37 29 / 72%); backdrop-filter: blur(4px); }
-.schedule-dialog-content { display: flex; flex-direction: column; max-height: 92dvh; }
+.schedule-dialog-content { display: flex; flex-direction: column; width: 100%; height: 100dvh; }
 .schedule-dialog-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid #e7e0d4; }
 .schedule-dialog-header h3 { margin: 0; color: var(--deep-green); font-family: var(--serif); font-size: 1.25rem; }
-.schedule-dialog-close { flex: 0 0 auto; padding: 8px 14px; border: 1px solid #ced8cc; border-radius: 999px; color: var(--green); background: var(--cream); font-weight: 700; cursor: pointer; }
-.schedule-dialog-body { min-height: 0; overflow: auto; padding: 14px; }
-.schedule-dialog-body .schedule-pdf-viewer { overflow: visible; }
+.schedule-dialog-actions { display: flex; align-items: center; gap: 10px; }
+.schedule-dialog-close, .schedule-download { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid #ced8cc; border-radius: 999px; color: var(--green); background: var(--cream); font-size: .85rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.schedule-dialog-body { display: flex; flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 0; }
+.schedule-dialog-body .schedule-pdf-viewer { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: hidden; border: 0; border-radius: 0; }
 .pdf-page-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 11px; border-bottom: 1px solid #e7e0d4; }
 .pdf-page-navigation, .pdf-zoom-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 .pdf-page-controls button { padding: 7px 12px; border: 1px solid #ced8cc; border-radius: 999px; color: var(--green); background: #fbf9f2; font: 600 .82rem Manrope, system-ui, sans-serif; cursor: pointer; }
 .pdf-page-controls button:disabled { cursor: not-allowed; opacity: .45; }
 .pdf-page-controls span { color: var(--muted); font-size: .8rem; }
-.schedule-pdf-page { display: flex; min-height: 320px; justify-content: flex-start; width: 100%; padding: 12px; overflow: auto; }
+.schedule-pdf-pages { display: flex; flex: 1 1 auto; flex-direction: column; gap: 14px; min-height: 0; overflow: auto; padding: 14px; background: #e9e4d7; }
+.schedule-pdf-page { display: flex; flex: 0 0 auto; justify-content: flex-start; width: 100%; min-height: 0; overflow-x: auto; overflow-y: hidden; background: white; box-shadow: 0 2px 8px #17251d1a; }
 .schedule-pdf-canvas { display: block; flex: 0 0 auto; height: auto; margin: 0 auto; background: white; }
 .schedule-pdf-status { align-self: center; padding: 20px; font-size: .9rem; text-align: center; }
 .schedule-pdf-error { color: #8f382f; }
@@ -222,11 +224,11 @@ footer a { color: white; text-decoration: none; }
   .photo-stamp { right: -2px; top: -19px; width: 85px; height: 85px; font-size: .92rem; }
   .schedule-section { padding-right: 4vw; padding-left: 4vw; }
   .schedule-viewer { margin-top: 22px; padding: 6px; }
-  .schedule-dialog { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
-  .schedule-dialog-content { max-height: 100dvh; height: 100dvh; }
-  .schedule-dialog-header { padding: 11px 13px; }
-  .schedule-dialog-body { flex: 1 1 auto; padding: 8px; }
-  .schedule-pdf-page { min-height: 0; padding: 4px; }
+  .schedule-dialog-header { gap: 8px; padding: 9px 10px; }
+  .schedule-dialog-header h3 { font-size: 1rem; }
+  .schedule-dialog-actions { gap: 6px; }
+  .schedule-dialog-close, .schedule-download { min-height: 40px; padding: 7px 10px; font-size: .75rem; }
+  .schedule-pdf-pages { gap: 10px; padding: 10px; }
   .pdf-page-controls { display: grid; gap: 8px; padding: 9px 4px; }
   .pdf-page-navigation, .pdf-zoom-controls { gap: 7px; }
   .pdf-page-controls button { min-height: 42px; padding: 7px 10px; font-size: .78rem; }
