@@ -3,46 +3,40 @@ import { createRoot } from 'react-dom/client';
 import { poses, Cat } from './data/poses';
 import { gallery } from './data/gallery';
 import Figure from './Figure';
-import SchedulePdfViewer from './SchedulePdfViewer';
 import './style.css';
 
 const nav = [
   ['about', 'Our story'],
-  ['instructors', 'Instructors'],
-  ['schedule', 'Schedule'],
-  ['types', 'Yoga styles'],
+  ['kayakalpa', 'Kayakalpa Yoga'],
   ['pricing', 'Classes & fees'],
   ['poses', 'Pose guide'],
+  ['who-am-i', 'Who am I?'],
   ['gallery', 'Gallery'],
   ['contact', 'Contact'],
-];
-const types = [
-  ['Hatha', 'A steady practice combining postures, breathing and mindful movement.'],
-  ['Vinyasa', 'Flowing sequences that connect movement with breath.'],
-  ['Iyengar', 'A considered approach to alignment, with props where helpful.'],
-  ['Ashtanga', 'A structured, energetic practice for a consistent routine.'],
-  ['Yin', 'Quiet, floor-based postures held gently for longer.'],
-  ['Restorative', 'Supported postures designed to invite rest and ease.'],
 ];
 const geo = '13.014028,80.246556';
 const latitude = 13.014028;
 const longitude = 80.246556;
 const whatsappNumber = '918754513113';
 const studioEmail = 'gomathilaren123@gmail.com';
-const schedules = {
-  English: '/schedule/Arivukadal%20Yoga%20-%20English%20Schedule.pdf',
-  Tamil: '/schedule/Arivukadal%20Yoga%20-%20Tamil%20Schedule.pdf',
-};
-const instructors = [
-  { name: 'RRaghuraman', image: '/images/instructor/in1.jpeg' },
-  { name: 'Pa Srri Gomathi', image: '/images/instructor/in2.jpeg' },
-  { name: 'VS Ranjith Surya', image: '/images/instructor/in3.jpeg' },
-];
+const kayakalpaPhotos = Array.from({ length: 9 }, (_, index) => {
+  const number = index + 1;
+  return {
+    src: `/images/kayakalpak/ka${number}.jpeg`,
+    alt: `Kayakalpa practice, photo ${number}`,
+  };
+});
+const whoAmIPhotos = Array.from({ length: 9 }, (_, index) => {
+  const number = index + 1;
+  return {
+    src: `/images/who%20am%20i/w${number}.jpeg`,
+    alt: `Who am I, life or life situation, photo ${number}`,
+  };
+});
 
 function App() {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<Cat | 'All'>('All');
-  const [scheduleLanguage, setScheduleLanguage] = useState<keyof typeof schedules>('English');
   const [enquiry, setEnquiry] = useState<{ whatsapp: string; email: string } | null>(null);
   const filteredPoses = poses.filter((pose) => filter === 'All' || pose.cats.includes(filter));
 
@@ -84,69 +78,13 @@ function App() {
 
       <main id="main">
         <section id="home" className="hero">
-          <div className="hero-copy">
-            <span className="eyebrow">A welcoming yoga space in Kottur</span>
-            <h1 lang="ta">வாழ்க வையகம்<br /><em>வாழ்க வளமுடன்</em></h1>
-            <p>Move with care, breathe with intention, and make space for a steadier mind at Arivukkadal Yoga.</p>
-            <div className="hero-actions">
-              <a className="btn" href="#contact">Ask about a class <span aria-hidden="true">→</span></a>
-              <a className="text-link" href="#about">Get to know us</a>
-              <a className="text-link" href="#schedule">View class schedule <span aria-hidden="true">→</span></a>
-            </div>
-            <div className="hero-note"><span className="dot" /> Kottur, Chennai</div>
-          </div>
-          <div className="hero-photos">
-            <img src="/images/hero/hero2.jpeg" alt="A view of Arivukkadal Yoga" />
-            <img src="/images/hero/hero1.jpeg" alt="Yoga practice at Arivukkadal Yoga" />
-          </div>
-        </section>
-
-        <section id="instructors" className="instructors-section">
-          <div className="section-heading centered">
-            <span className="eyebrow">Meet your guides</span>
-            <h2>Our <em>instructors.</em></h2>
-            <p>Get to know the people who welcome you to practice at Arivukkadal Yoga.</p>
-          </div>
-          <div className="instructor-grid">
-            {instructors.map((instructor) => (
-              <article className="instructor-card" key={instructor.name}>
-                <img src={instructor.image} alt={instructor.name} loading="lazy" />
-                <h3>{instructor.name}</h3>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="schedule" className="schedule-section">
-          <div className="section-heading centered">
-            <span className="eyebrow">Plan your visit</span>
-            <h2>Class <em>schedule.</em></h2>
-            <p>Choose English or Tamil to view the class schedule.</p>
-          </div>
-          <div className="schedule-viewer">
-            <div className="schedule-language" role="group" aria-label="Choose schedule language">
-              {(['English', 'Tamil'] as const).map((language) => (
-                <button
-                  key={language}
-                  type="button"
-                  aria-pressed={scheduleLanguage === language}
-                  onClick={() => setScheduleLanguage(language)}
-                >
-                  {language === 'Tamil' ? 'தமிழ்' : 'English'}
-                </button>
-              ))}
-            </div>
-            <p className="schedule-viewer-note">
-              {scheduleLanguage === 'Tamil'
-                ? 'அட்டவணையைப் பெரிதாகத் திறந்து பார்க்கவும்.'
-                : 'Open the schedule in a larger, scrollable view.'}
-            </p>
-            <SchedulePdfViewer
-              key={scheduleLanguage}
-              language={scheduleLanguage}
-              url={schedules[scheduleLanguage]}
-            />
-          </div>
+          <h1 className="visually-hidden">Arivukkadal Yoga</h1>
+          <img
+            className="hero-main-image"
+            src="/images/hero/mainhero.jpeg"
+            alt="Arivukkadal Yoga — வாழ்க வையகம், வாழ்க வளமுடன்"
+            fetchPriority="high"
+          />
         </section>
 
         <section id="about" className="about-section">
@@ -166,19 +104,17 @@ function App() {
           </div>
         </section>
 
-        <section id="types" className="styles-section">
+        <section id="kayakalpa" className="kayakalpa-section">
           <div className="section-heading centered">
-            <span className="eyebrow">Explore your practice</span>
-            <h2>Different paths, <em>one mindful you.</em></h2>
-            <p>Every body and every day is different. Ask us which style may be a good fit for you.</p>
+            <span className="eyebrow">Explore the practice</span>
+            <h2><em>Kayakalpa Yoga.</em></h2>
+            <p>Moments from Kayakalpa practice at Arivukkadal Yoga.</p>
           </div>
-          <div className="style-grid">
-            {types.map(([name, description], index) => (
-              <article className="style-card" key={name}>
-                <span className="style-number">0{index + 1}</span>
-                <h3>{name}</h3>
-                <p>{description}</p>
-              </article>
+          <div className="kayakalpa-grid">
+            {kayakalpaPhotos.map((image) => (
+              <figure className="kayakalpa-item" key={image.src}>
+                <img src={image.src} alt={image.alt} loading="lazy" />
+              </figure>
             ))}
           </div>
         </section>
@@ -187,12 +123,12 @@ function App() {
           <div className="pricing-intro">
             <span className="eyebrow">Make space for yourself</span>
             <h2>Classes that meet you <em>where you are.</em></h2>
-            <p>We’ll help you find a class and pace that feels right. Get in touch for current schedules, availability and fees.</p>
+            <p>We’ll help you find a class and pace that feels right. Get in touch for class timings, availability and fees.</p>
             <a className="btn btn-light" href="#contact">Ask for class details <span aria-hidden="true">→</span></a>
           </div>
           <div className="pricing-options">
             <article><span className="option-mark">01</span><div><h3>New to yoga?</h3><p>Tell us you’re a beginner and we’ll help you choose a comfortable starting point.</p></div><b>Ask for a fee</b></article>
-            <article><span className="option-mark">02</span><div><h3>Build a routine</h3><p>Ask about regular practice options and the current class schedule.</p></div><b>Ask for a fee</b></article>
+            <article><span className="option-mark">02</span><div><h3>Build a routine</h3><p>Ask about regular practice options and available class timings.</p></div><b>Ask for a fee</b></article>
             <article><span className="option-mark">03</span><div><h3>Finding your style?</h3><p>Share what you’re looking for and we’ll talk through suitable practice styles.</p></div><b>Ask for a fee</b></article>
             <p className="fee-note">Pricing and class availability may change. Contact us for the latest details before visiting.</p>
           </div>
@@ -224,6 +160,21 @@ function App() {
                   <p><b>Caution:</b> {pose.caution}</p>
                 </details>
               </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="who-am-i" className="who-am-i-section">
+          <div className="section-heading centered">
+            <span className="eyebrow">Explore your inner journey</span>
+            <h2>Who am I, <em>life or life situation?</em></h2>
+            <p>Experience life through spiritual practice and Sky Yoga at Arivukkadal Yoga.</p>
+          </div>
+          <div className="who-am-i-grid">
+            {whoAmIPhotos.map((image) => (
+              <figure className="who-am-i-item" key={image.src}>
+                <img src={image.src} alt={image.alt} loading="lazy" />
+              </figure>
             ))}
           </div>
         </section>
