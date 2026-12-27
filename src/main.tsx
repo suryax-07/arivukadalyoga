@@ -86,7 +86,7 @@ function App() {
         <section id="home" className="hero">
           <div className="hero-copy">
             <span className="eyebrow">A welcoming yoga space in Kottur</span>
-            <h1>Find your balance.<br /><em>One breath at a time.</em></h1>
+            <h1 lang="ta">வாழ்க வையகம்<br /><em>வாழ்க வளமுடன்</em></h1>
             <p>Move with care, breathe with intention, and make space for a steadier mind at Arivukkadal Yoga.</p>
             <div className="hero-actions">
               <a className="btn" href="#contact">Ask about a class <span aria-hidden="true">→</span></a>
@@ -95,8 +95,9 @@ function App() {
             </div>
             <div className="hero-note"><span className="dot" /> Kottur, Chennai</div>
           </div>
-          <div className="hero-photo">
-            <img className="hero-image-primary" src="/images/hero/hero2.jpeg" alt="A view of Arivukkadal Yoga" />
+          <div className="hero-photos">
+            <img src="/images/hero/hero1.jpeg" alt="Yoga practice at Arivukkadal Yoga" />
+            <img src="/images/hero/hero2.jpeg" alt="A view of Arivukkadal Yoga" />
           </div>
         </section>
 

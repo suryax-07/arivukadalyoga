@@ -133,8 +133,9 @@ export default function SchedulePdfViewer({ url, language }: SchedulePdfViewerPr
   return (
     <div className="schedule-pdf-viewer">
       <div className="pdf-page-controls" aria-label="Schedule viewer controls">
-        {document && document.numPages > 1 && (
-          <>
+        <div className="pdf-page-navigation">
+          {document && document.numPages > 1 && (
+            <>
             <button
               type="button"
               onClick={() => setPageNumber((current) => Math.max(1, current - 1))}
@@ -150,12 +151,15 @@ export default function SchedulePdfViewer({ url, language }: SchedulePdfViewerPr
             >
               Next
             </button>
-          </>
-        )}
-        <button type="button" aria-label="Zoom out" onClick={() => setZoom((current) => Math.max(0.75, current - 0.25))} disabled={zoom <= 0.75}>−</button>
-        <span aria-live="polite">{Math.round(zoom * 100)}%</span>
-        <button type="button" aria-label="Zoom in" onClick={() => setZoom((current) => Math.min(3, current + 0.25))} disabled={zoom >= 3}>+</button>
-        <button type="button" onClick={() => setZoom(1)} disabled={zoom === 1}>Fit width</button>
+            </>
+          )}
+        </div>
+        <div className="pdf-zoom-controls">
+          <button type="button" aria-label="Zoom out" onClick={() => setZoom((current) => Math.max(0.75, current - 0.25))} disabled={zoom <= 0.75}>−</button>
+          <span aria-live="polite">{Math.round(zoom * 100)}%</span>
+          <button type="button" aria-label="Zoom in" onClick={() => setZoom((current) => Math.min(3, current + 0.25))} disabled={zoom >= 3}>+</button>
+          <button type="button" onClick={() => setZoom(1)} disabled={zoom === 1}>Fit width</button>
+        </div>
       </div>
       <div className="schedule-pdf-page" ref={pageContainerRef}>
         {status === 'loading' && <p className="schedule-pdf-status" role="status">Loading {language} schedule…</p>}
