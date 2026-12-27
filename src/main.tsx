@@ -96,8 +96,8 @@ function App() {
             <div className="hero-note"><span className="dot" /> Kottur, Chennai</div>
           </div>
           <div className="hero-photos">
-            <img src="/images/hero/hero1.jpeg" alt="Yoga practice at Arivukkadal Yoga" />
             <img src="/images/hero/hero2.jpeg" alt="A view of Arivukkadal Yoga" />
+            <img src="/images/hero/hero1.jpeg" alt="Yoga practice at Arivukkadal Yoga" />
           </div>
         </section>
 
@@ -136,16 +136,16 @@ function App() {
                 </button>
               ))}
             </div>
+            <p className="schedule-viewer-note">
+              {scheduleLanguage === 'Tamil'
+                ? 'அட்டவணையைப் பெரிதாகத் திறந்து பார்க்கவும்.'
+                : 'Open the schedule in a larger, scrollable view.'}
+            </p>
             <SchedulePdfViewer
               key={scheduleLanguage}
               language={scheduleLanguage}
               url={schedules[scheduleLanguage]}
             />
-            <p className="schedule-viewer-note">
-              {scheduleLanguage === 'Tamil'
-                ? 'தமிழ் வகுப்பு அட்டவணை'
-                : 'English class schedule'}
-            </p>
           </div>
         </section>
 

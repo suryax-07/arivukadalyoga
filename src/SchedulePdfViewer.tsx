@@ -7,6 +7,7 @@ type SchedulePdfViewerProps = {
 };
 
 export default function SchedulePdfViewer({ url, language }: SchedulePdfViewerProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const pageContainerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pdfjsRef = useRef<typeof import('pdfjs-dist') | null>(null);
@@ -24,24 +25,6 @@ export default function SchedulePdfViewer({ url, language }: SchedulePdfViewerPr
     const observer = new ResizeObserver(([entry]) => {
       setContainerWidth(entry.contentRect.width);
     });
-    observer.observe(container);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const container = pageContainerRef.current;
-    if (!container) return;
-    if (!('IntersectionObserver' in window)) {
-      setShouldLoad(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setShouldLoad(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: '320px 0px' });
     observer.observe(container);
     return () => observer.disconnect();
   }, []);
@@ -131,50 +114,84 @@ export default function SchedulePdfViewer({ url, language }: SchedulePdfViewerPr
   }, [containerWidth, document, pageNumber, zoom]);
 
   return (
-    <div className="schedule-pdf-viewer">
-      <div className="pdf-page-controls" aria-label="Schedule viewer controls">
-        <div className="pdf-page-navigation">
-          {document && document.numPages > 1 && (
-            <>
-            <button
-              type="button"
-              onClick={() => setPageNumber((current) => Math.max(1, current - 1))}
-              disabled={pageNumber <= 1}
-            >
-              Previous
+    <>
+      <button
+        className="btn schedule-open-button"
+        type="button"
+        onClick={() => {
+          setShouldLoad(true);
+          dialogRef.current?.showModal();
+        }}
+      >
+        {language === 'Tamil' ? 'அட்டவணையைத் திறக்கவும்' : 'Open full schedule'}
+        <span aria-hidden="true">↗</span>
+      </button>
+      <dialog
+        className="schedule-dialog"
+        ref={dialogRef}
+        aria-labelledby="schedule-dialog-title"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div className="schedule-dialog-content">
+          <div className="schedule-dialog-header">
+            <h3 id="schedule-dialog-title">
+              {language === 'Tamil' ? 'தமிழ் வகுப்பு அட்டவணை' : 'English class schedule'}
+            </h3>
+            <button className="schedule-dialog-close" type="button" onClick={() => dialogRef.current?.close()}>
+              Close
             </button>
-            <span aria-live="polite">Page {pageNumber} of {document.numPages}</span>
-            <button
-              type="button"
-              onClick={() => setPageNumber((current) => Math.min(document.numPages, current + 1))}
-              disabled={pageNumber >= document.numPages}
-            >
-              Next
-            </button>
-            </>
-          )}
+          </div>
+          <div className="schedule-dialog-body">
+            <div className="schedule-pdf-viewer">
+              <div className="pdf-page-controls" aria-label="Schedule viewer controls">
+                <div className="pdf-page-navigation">
+                  {document && document.numPages > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setPageNumber((current) => Math.max(1, current - 1))}
+                        disabled={pageNumber <= 1}
+                      >
+                        Previous
+                      </button>
+                      <span aria-live="polite">Page {pageNumber} of {document.numPages}</span>
+                      <button
+                        type="button"
+                        onClick={() => setPageNumber((current) => Math.min(document.numPages, current + 1))}
+                        disabled={pageNumber >= document.numPages}
+                      >
+                        Next
+                      </button>
+                    </>
+                  )}
+                </div>
+                <div className="pdf-zoom-controls">
+                  <button type="button" aria-label="Zoom out" onClick={() => setZoom((current) => Math.max(0.75, current - 0.25))} disabled={zoom <= 0.75}>−</button>
+                  <span aria-live="polite">{Math.round(zoom * 100)}%</span>
+                  <button type="button" aria-label="Zoom in" onClick={() => setZoom((current) => Math.min(3, current + 0.25))} disabled={zoom >= 3}>+</button>
+                  <button type="button" onClick={() => setZoom(1)} disabled={zoom === 1}>Fit width</button>
+                </div>
+              </div>
+              <div className="schedule-pdf-page" ref={pageContainerRef}>
+                {status === 'loading' && <p className="schedule-pdf-status" role="status">Loading {language} schedule…</p>}
+                {status === 'error' && (
+                  <p className="schedule-pdf-status schedule-pdf-error" role="alert">
+                    The {language} schedule couldn’t be displayed. Please try again later or contact the studio for help.
+                  </p>
+                )}
+                <canvas
+                  ref={canvasRef}
+                  className="schedule-pdf-canvas"
+                  aria-label={`${language} yoga class schedule, page ${pageNumber}`}
+                  hidden={status !== 'ready'}
+                />
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="pdf-zoom-controls">
-          <button type="button" aria-label="Zoom out" onClick={() => setZoom((current) => Math.max(0.75, current - 0.25))} disabled={zoom <= 0.75}>−</button>
-          <span aria-live="polite">{Math.round(zoom * 100)}%</span>
-          <button type="button" aria-label="Zoom in" onClick={() => setZoom((current) => Math.min(3, current + 0.25))} disabled={zoom >= 3}>+</button>
-          <button type="button" onClick={() => setZoom(1)} disabled={zoom === 1}>Fit width</button>
-        </div>
-      </div>
-      <div className="schedule-pdf-page" ref={pageContainerRef}>
-        {status === 'loading' && <p className="schedule-pdf-status" role="status">Loading {language} schedule…</p>}
-        {status === 'error' && (
-          <p className="schedule-pdf-status schedule-pdf-error" role="alert">
-            The {language} schedule couldn’t be displayed. Please try again later or contact the studio for help.
-          </p>
-        )}
-        <canvas
-          ref={canvasRef}
-          className="schedule-pdf-canvas"
-          aria-label={`${language} yoga class schedule, page ${pageNumber}`}
-          hidden={status !== 'ready'}
-        />
-      </div>
-    </div>
+      </dialog>
+    </>
   );
 }
