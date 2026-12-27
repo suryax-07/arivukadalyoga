@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { poses, Cat } from './data/poses';
 import { gallery } from './data/gallery';
 import Figure from './Figure';
+import SchedulePdfViewer from './SchedulePdfViewer';
 import './style.css';
 
 const nav = [
@@ -134,11 +135,10 @@ function App() {
                 </button>
               ))}
             </div>
-            <iframe
+            <SchedulePdfViewer
               key={scheduleLanguage}
-              className="schedule-pdf"
-              title={`${scheduleLanguage} yoga class schedule`}
-              src={`${schedules[scheduleLanguage]}#toolbar=0&navpanes=0&statusbar=0`}
+              language={scheduleLanguage}
+              url={schedules[scheduleLanguage]}
             />
             <p className="schedule-viewer-note">
               {scheduleLanguage === 'Tamil'
